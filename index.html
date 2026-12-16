@@ -1,110 +1,919 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universe — AI Employees for Everyone</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universe — AI Employees for Everyone</title>
+<meta name="description" content="Universe builds AI employees for businesses and individuals worldwide.">
 
-    <style>
-        body {
-            margin: 0;
-            padding: 20px;
-            font-family: Arial, sans-serif;
-            background: #080d1a;
-            color: white;
-            line-height: 1.9;
-        }
+<style>
+:root {
+    --bg: #080d1b;
+    --panel: #111a2d;
+    --panel2: #17233b;
+    --text: #f5f7ff;
+    --muted: #aab6cc;
+    --blue: #668cff;
+    --cyan: #48d8df;
+    --border: rgba(255,255,255,.12);
+}
 
-        header {
-            text-align: center;
-            font-size: 30px;
-            font-weight: bold;
-            padding: 20px;
-            color: #75aaff;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .verse {
-            max-width: 850px;
-            margin: 20px auto;
-            padding: 30px;
-            background: #17233b;
-            border-radius: 15px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        h1, h2 {
-            text-align: center;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
 
-        .arabic {
-            font-family: "Traditional Arabic", "Noto Naskh Arabic", serif;
-            font-size: 30px;
-            line-height: 2.2;
-            text-align: right;
-            direction: rtl;
-        }
+button, input, textarea {
+    font: inherit;
+}
 
-        .english {
-            font-size: 19px;
-            line-height: 1.9;
-        }
+button {
+    cursor: pointer;
+}
 
-        .reference {
-            text-align: center;
-            color: #a9c8ff;
-        }
-    </style>
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* FIRST PAGE: AYAT-UL-KURSI */
+
+#opening {
+    min-height: 100vh;
+    padding: 45px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top, #1b3158, transparent 60%),
+        #080d1b;
+}
+
+.ayat-card {
+    max-width: 950px;
+    width: 100%;
+    padding: 45px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 25px;
+    background: rgba(17,26,45,.88);
+    box-shadow: 0 25px 90px rgba(0,0,0,.35);
+}
+
+.ayat-card h1 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.ayat-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.arabic {
+    font-size: 30px;
+    line-height: 2.2;
+    text-align: center;
+    direction: rtl;
+    margin: 25px 0;
+    color: #f4dfad;
+}
+
+.translation {
+    color: #dce5f5;
+    margin: 15px 0 25px;
+    font-size: 16px;
+}
+
+.translation h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.ayat-reference {
+    text-align: center;
+    color: var(--muted);
+    margin: 25px 0;
+}
+
+.primary-btn {
+    background: linear-gradient(110deg, var(--blue), var(--cyan));
+    color: #06101c;
+    border: 0;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.continue-wrap {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,27,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    padding: 105px 0 90px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%, #203e70 0%, transparent 55%);
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 8px 16px;
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, #80a2ff, #4be0dc);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 700px;
+    margin: 25px auto;
+    font-size: 18px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.secondary-btn {
+    border: 1px solid var(--border);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: var(--panel);
+}
+
+/* SECTIONS */
+
+section.content-section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, var(--panel), #0d1526);
+}
+
+.card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    transition: .2s;
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card button {
+    margin-top: 20px;
+}
+
+/* DEMO CHAT */
+
+.demo-box {
+    max-width: 800px;
+    margin: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.demo-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.demo-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.chat-area {
+    padding: 20px;
+    min-height: 260px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 13px 16px;
+    border-radius: 13px;
+    margin-bottom: 13px;
+    max-width: 90%;
+    white-space: pre-wrap;
+}
+
+.message.ai {
+    background: var(--panel2);
+}
+
+.message.user {
+    background: #254c8b;
+    margin-left: auto;
+}
+
+.chat-controls {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.chat-controls input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #080d1b;
+    color: white;
+    outline: none;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+}
+
+footer strong {
+    color: white;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+@media(max-width:650px) {
+    .ayat-card {
+        padding: 24px 17px;
+    }
+
+    .arabic {
+        font-size: 24px;
+    }
+
+    .nav-inner {
+        padding: 12px 0;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    section.content-section {
+        padding: 60px 0;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>UNIVERSE</header>
+<!-- FIRST PAGE: AYAT-UL-KURSI -->
 
-<section class="verse">
+<div id="opening">
+    <div class="ayat-card">
 
-    <h1>آية الكرسي</h1>
+        <h1>آية الكرسي</h1>
+        <p class="ayat-subtitle">Ayat-ul-Kursi — Surah Al-Baqarah (2:255)</p>
 
-    <h2>Ayat-ul-Kursi</h2>
+        <div class="arabic">
+            اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ
+            لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ
+            لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ
+            مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ
+            يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ
+            وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ
+            وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ
+            وَلَا يَئُودُهُ حِفْظُهُمَا ۚ
+            وَهُوَ الْعَلِيُّ الْعَظِيمُ.
+        </div>
 
-    <p class="reference">Surah Al-Baqarah — 2:255</p>
+        <div class="translation">
+            <h3>English Translation</h3>
+            <p>
+                Allah—there is no deity except Him, the Ever-Living,
+                the Sustainer of all. Neither drowsiness nor sleep
+                overtakes Him. To Him belongs whatever is in the
+                heavens and whatever is on the earth.
+            </p>
+            <br>
+            <p>
+                Who is it that can intercede with Him except by His
+                permission? He knows what is before them and what is
+                behind them, and they cannot encompass anything of
+                His knowledge except what He wills.
+            </p>
+            <br>
+            <p>
+                His Kursi extends over the heavens and the earth,
+                and preserving them does not tire Him.
+                And He is the Most High, the Most Great.
+            </p>
+        </div>
 
-    <h2>Arabic (العربية)</h2>
+        <div class="translation">
+            <h3>বাংলা অর্থ</h3>
+            <p>
+                আল্লাহ, তিনি ছাড়া কোনো সত্য উপাস্য নেই। তিনি চিরঞ্জীব,
+                সমস্ত সৃষ্টির ধারক ও রক্ষণাবেক্ষণকারী। তাঁকে তন্দ্রাও
+                স্পর্শ করে না, নিদ্রাও নয়। আকাশমণ্ডলী ও পৃথিবীতে যা
+                কিছু রয়েছে, সবই তাঁর।
+            </p>
+            <br>
+            <p>
+                কে আছে এমন, যে তাঁর অনুমতি ছাড়া তাঁর কাছে সুপারিশ
+                করতে পারে? তাদের সামনে ও পেছনে যা কিছু আছে, সবই তিনি
+                জানেন। আর তিনি যা ইচ্ছা করেন, তা ছাড়া তাঁর জ্ঞানের
+                কোনো কিছুই তারা আয়ত্ত করতে পারে না।
+            </p>
+            <br>
+            <p>
+                তাঁর কুরসি আকাশমণ্ডলী ও পৃথিবীকে পরিবেষ্টন করে আছে।
+                আর এ দুটিকে সংরক্ষণ করতে তাঁকে মোটেও ক্লান্ত হতে হয় না।
+                আর তিনি সর্বোচ্চ, সুমহান।
+            </p>
+        </div>
 
-    <p class="arabic" lang="ar">
-        اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ
-        لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ
-        لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ
-        مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ
-        يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ
-        وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ
-        وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ
-        وَلَا يَئُودُهُ حِفْظُهُمَا ۚ
-        وَهُوَ الْعَلِيُّ الْعَظِيمُ.
-    </p>
+        <div class="ayat-reference">
+            Surah: Al-Baqarah | Ayah: 255 | Qur'an: 2:255
+        </div>
 
-    <h2>English Translation</h2>
+        <div class="continue-wrap">
+            <button class="primary-btn" onclick="enterUniverse()">
+                Continue to Universe →
+            </button>
+        </div>
 
-    <p class="english">
-        Allah—there is no deity except Him, the Ever-Living,
-        the Sustainer of all. Neither drowsiness nor sleep
-        overtakes Him. To Him belongs whatever is in the
-        heavens and whatever is on the earth.
-    </p>
+    </div>
+</div>
 
-    <p class="english">
-        Who is it that can intercede with Him except by His
-        permission? He knows what is before them and what
-        is behind them, and they cannot encompass anything
-        of His knowledge except what He wills.
-    </p>
+<!-- UNIVERSE WEBSITE -->
 
-    <p class="english">
-        His Kursi extends over the heavens and the earth,
-        and preserving them does not tire Him. And He is
-        the Most High, the Most Great.
-    </p>
+<div id="universe-home" class="hidden">
 
+<nav>
+    <div class="container nav-inner">
+        <div class="logo">Universe<span>.</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#business">For Business</a>
+            <a href="#individuals">For Individuals</a>
+            <a href="#technology">Technology</a>
+            <a href="#about">About</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="container">
+
+        <div class="badge">BUILDING AI EMPLOYEES FOR THE WORLD</div>
+
+        <h1>
+            A New Universe of
+            <span class="gradient-text">AI Employees</span>
+        </h1>
+
+        <p>
+            Intelligent AI employees designed to help businesses
+            operate, help individuals accomplish more, and make
+            powerful AI capabilities accessible worldwide.
+        </p>
+
+        <div class="hero-buttons">
+            <a class="primary-btn" href="#business">
+                Explore Business AI
+            </a>
+
+            <a class="secondary-btn" href="#individuals">
+                Explore Personal AI
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<!-- BUSINESS AI -->
+
+<section class="content-section" id="business">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>AI Employees for Businesses</h2>
+            <p>
+                Digital employees designed to support business
+                teams, improve productivity and help companies
+                accomplish everyday work.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3>AI Sales Employee</h3>
+                <p>
+                    Supports lead research, sales communication,
+                    follow-ups, prospect qualification and sales
+                    workflow management.
+                </p>
+                <button class="primary-btn"
+                    onclick="openDemo('sales')">
+                    Try Sales Demo
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>AI Customer Support</h3>
+                <p>
+                    Helps answer customer questions, organize
+                    support requests and assist service teams.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📣</div>
+                <h3>AI Marketing Employee</h3>
+                <p>
+                    Supports marketing research, campaign
+                    planning, content preparation and analysis.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚙️</div>
+                <h3>AI Operations Employee</h3>
+                <p>
+                    Helps organize business workflows, tasks,
+                    reports and operational information.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>AI HR Employee</h3>
+                <p>
+                    Supports recruitment administration,
+                    candidate organization and HR workflows.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔬</div>
+                <h3>AI Research Employee</h3>
+                <p>
+                    Helps research markets, competitors,
+                    industries and business opportunities.
+                </p>
+            </div>
+
+        </div>
+    </div>
 </section>
+
+<!-- PERSONAL AI -->
+
+<section class="content-section" id="individuals">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>AI Employees for Individuals</h2>
+            <p>
+                Personal AI employees designed to help people
+                manage information, organize activities and
+                accomplish personal and professional goals.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>AI Personal Employee</h3>
+                <p>
+                    A personal AI assistant for planning,
+                    organizing tasks, answering questions
+                    and supporting everyday activities.
+                </p>
+                <button class="primary-btn"
+                    onclick="openDemo('personal')">
+                    Try Personal Demo
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>AI Planning Employee</h3>
+                <p>
+                    Helps organize schedules, goals,
+                    priorities and daily plans.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>AI Learning Employee</h3>
+                <p>
+                    Supports learning, explanations,
+                    research and knowledge organization.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✍️</div>
+                <h3>AI Writing Employee</h3>
+                <p>
+                    Helps prepare documents, messages,
+                    presentations and written content.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INTERACTIVE DEMO -->
+
+<section class="content-section" id="demo">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Experience Universe</h2>
+            <p>
+                Explore an early demonstration of the
+                Universe AI employee experience.
+            </p>
+        </div>
+
+        <div class="demo-box">
+
+            <div class="demo-header">
+                <h3 id="demo-title">Universe AI Employee</h3>
+                <p id="demo-subtitle">
+                    Interactive prototype demonstration
+                </p>
+            </div>
+
+            <div class="chat-area" id="chat-area">
+                <div class="message ai">
+                    Welcome to Universe! Select a demo above
+                    or send a message to explore this prototype.
+                </div>
+            </div>
+
+            <form class="chat-controls" onsubmit="sendMessage(event)">
+                <input
+                    id="chat-input"
+                    type="text"
+                    placeholder="Write your message..."
+                    autocomplete="off"
+                    required
+                >
+                <button class="primary-btn" type="submit">
+                    Send
+                </button>
+            </form>
+
+        </div>
+
+        <p class="disclaimer" style="text-align:center">
+            Prototype notice: This demonstration uses sample
+            responses. It is not yet connected to a live AI model
+            or external business systems.
+        </p>
+
+    </div>
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="content-section" id="technology">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Technology Behind Universe</h2>
+            <p>
+                Our planned platform combines multiple
+                technology layers to create useful AI employees.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>AI Models</h3>
+                <p>
+                    Language models and reasoning systems
+                    that power AI employee intelligence.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🗂️</div>
+                <h3>Memory & Knowledge</h3>
+                <p>
+                    Systems designed to organize relevant
+                    information and maintain useful context.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔗</div>
+                <h3>Integrations</h3>
+                <p>
+                    Connections to approved applications,
+                    tools and business systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Security & Control</h3>
+                <p>
+                    Authentication, permissions, privacy,
+                    monitoring and human approval.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="content-section" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Our Vision</h2>
+            <p>
+                Universe aims to build AI employees that
+                help businesses and individuals worldwide.
+                Our long-term vision is to make intelligent
+                digital assistance useful and accessible
+                across industries and everyday life.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="logo">Universe<span>.</span></div>
+
+        <p>
+            Building AI Employees for Businesses and Individuals.
+        </p>
+
+        <p class="disclaimer">
+            © <span id="year"></span> Universe. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+</div>
+
+<script>
+
+let currentEmployee = "general";
+
+function enterUniverse() {
+    document.getElementById("opening").classList.add("hidden");
+    document.getElementById("universe-home").classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+
+function openDemo(type) {
+    currentEmployee = type;
+
+    const title = document.getElementById("demo-title");
+    const subtitle = document.getElementById("demo-subtitle");
+    const chat = document.getElementById("chat-area");
+
+    chat.innerHTML = "";
+
+    if (type === "sales") {
+        title.textContent = "Universe AI Sales Employee";
+        subtitle.textContent = "Business sales demonstration";
+
+        addMessage(
+            "Hello! I am the Universe AI Sales Employee prototype. " +
+            "I can demonstrate how an AI sales employee might help " +
+            "with lead research, prospect qualification and follow-ups."
+        );
+    } else {
+        title.textContent = "Universe AI Personal Employee";
+        subtitle.textContent = "Personal assistant demonstration";
+
+        addMessage(
+            "Hello! I am the Universe AI Personal Employee prototype. " +
+            "I can demonstrate how a personal AI employee might help " +
+            "with planning, learning, writing and organizing tasks."
+        );
+    }
+
+    document.getElementById("demo").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function addMessage(text, type = "ai") {
+    const chat = document.getElementById("chat-area");
+
+    const message = document.createElement("div");
+    message.className = "message " + type;
+    message.textContent = text;
+
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    const input = document.getElementById("chat-input");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    setTimeout(() => {
+        let response = "";
+
+        if (currentEmployee === "sales") {
+            response =
+                "Thank you! In the full Universe AI Sales Employee, " +
+                "this request could be processed using connected AI " +
+                "models and approved sales tools. This prototype " +
+                "currently uses demonstration responses only.";
+        } else if (currentEmployee === "personal") {
+            response =
+                "Thanks for sharing that! The full Universe AI " +
+                "Personal Employee will be designed to help manage " +
+                "personal tasks, plans and information. This is " +
+                "currently a demonstration, not a live AI service.";
+        } else {
+            response =
+                "Welcome to Universe! Choose the AI Sales Employee " +
+                "or AI Personal Employee demonstration to explore " +
+                "the planned experience.";
+        }
+
+        addMessage(response);
+    }, 600);
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
