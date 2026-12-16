@@ -985,7 +985,80 @@ function escapeText(text) {
 }
 </script>
 
-    
+    <!-- UNIVERSE AI SALES EMPLOYEE -->
+<section id="universe-ai" style="max-width:700px;margin:40px auto;padding:20px;background:#101827;color:white;border-radius:15px;font-family:Arial;">
+  <h2>Universe AI Sales Employee</h2>
+  <p>Your AI sales assistant is ready to help.</p>
+
+  <div id="chatBox" style="height:250px;overflow-y:auto;background:#fff;color:#111;padding:12px;border-radius:8px;margin-bottom:12px;">
+    <p><b>Universe AI:</b> Hello! How can I help your business today?</p>
+  </div>
+
+  <input id="userMessage" type="text" placeholder="Write your message..."
+    style="width:68%;padding:12px;border-radius:6px;border:1px solid #ccc;">
+
+  <button onclick="sendMessage()"
+    style="padding:12px;background:#16a085;color:white;border:0;border-radius:6px;">
+    Send
+  </button>
+</section>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const chat = document.getElementById("chatBox");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  chat.innerHTML += "<p><b>You:</b> " + escapeHTML(message) + "</p>";
+  input.value = "";
+
+  const loading = document.createElement("p");
+  loading.textContent = "Universe AI is thinking...";
+  chat.appendChild(loading);
+  chat.scrollTop = chat.scrollHeight;
+
+  try {
+    const response = await fetch(
+      "https://twilight-voice-b5dd.mdsakibmustahid77.workers.dev/",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message })
+      }
+    );
+
+    const data = await response.json();
+    loading.remove();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Request failed: " + response.status);
+    }
+
+    const reply = document.createElement("p");
+    reply.innerHTML = "<b>Universe AI:</b> " + escapeHTML(data.reply || "No reply received.");
+    chat.appendChild(reply);
+
+  } catch (error) {
+    loading.textContent = "Error: " + error.message;
+  }
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+</script>
 </body>
 </html>
 
